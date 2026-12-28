@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground Jerudong Park</title>
+<style>
+body{font-family:Arial;text-align:center;background:#ffe6f2;margin:0;padding:20px}
+h1{color:#ff1493}
+#game{background:white;border:4px solid #ff69b4;border-radius:20px;height:420px;position:relative;overflow:hidden}
+#star{position:absolute;font-size:55px;background:none;border:none;cursor:pointer}
+button.play{background:#ff1493;color:white;border:none;padding:15px 25px;border-radius:30px;font-size:18px}
+</style>
+</head>
+<body>
+<h1>🎡 Playground Jerudong Park 🎠</h1>
+<p>Tekan bintang secepat mungkin!</p>
+<h2>⭐ Skor: <span id="score">0</span> | ⏰ Masa: <span id="time">30</span></h2>
+<button class="play" onclick="start()">▶️ Mula Main</button>
+<br><br>
+<div id="game"><button id="star" onclick="hit()">⭐</button></div>
+<script>
+let score=0,time=30,timer;
+const star=document.getElementById('star');
+function move(){star.style.left=Math.random()*80+'%';star.style.top=Math.random()*80+'%';}
+function hit(){score++;document.getElementById('score').innerText=score;move();}
+function start(){score=0;time=30;document.getElementById('score').innerText=0;move();clearInterval(timer);
+timer=setInterval(()=>{time--;document.getElementById('time').innerText=time;
+if(time<=0){clearInterval(timer);alert('🎉 Tamat! Skor kau: '+score);}},1000);}
+move();
+</script>
+</body>
+</html>
